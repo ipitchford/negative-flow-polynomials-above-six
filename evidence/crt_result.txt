@@ -1,0 +1,2 @@
+../evidence/forward.log: X has 26519 bits, sign -; 896 distinct primes agree; P has 27776 bits > |X| + B (27568 bits): EXACT EQUALITY PROVED (CRT)
+../evidence/exact2.log: X has 30321 bits, sign -; 1040 distinct primes agree; P has 32240 bits > |X| + B (31710 bits): EXACT EQUALITY PROVED (CRT)

@@ -1,0 +1,7 @@
+Environment
+Quick checks: Python 3.10 or later, standard library only (`bash reproduce.sh quick` in code/; set PYTHON=<interpreter> if python3 is not a working interpreter).
+Full checks: additionally a C++17 compiler with OpenMP and GMP (Homebrew gmp and libomp on macOS), about 2 GB of memory.
+Release replay: CPython 3.12.11, macOS arm64, one thread.
+Lead full replay (11 December 2026): Apple clang 21.0.0, GMP 6.3.0, 3 OpenMP threads; byte-identical outputs.
+CI: ubuntu-latest, CPython 3.12, quick checks only.
+All comparisons are byte-for-byte (cmp). Not a locked container.

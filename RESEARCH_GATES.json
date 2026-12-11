@@ -1,0 +1,200 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 11 December 2026 for 0.1.0-candidate from the bibliographic checks made during revision (VERIFICATION.md, Bibliographic checks), the citing-works sweep of 11 December 2026, the bibliography in manuscript.tex, REVIEW.md and the paper. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Disproof of the Jacobsen–Salas conjecture: negative flow polynomials at 601/100 and 121/20 for structured cubic graphs",
+   "unit": "statement",
+   "paperLocation": "Theorems 1 and 2",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Semantic Scholar citing works",
+     "query": "all 17 works listed as citing arXiv:1009.4062 (Jacobsen and Salas), titles and abstracts checked for a disproof of Conjecture 1.9"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "web search and Crossref bibliographic records",
+     "query": "Jacobsen Salas conjecture flow polynomial negative above six; real flow roots greater than 6; flow polynomial real roots bound counterexample"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv full texts read",
+     "query": "arXiv:1009.4062v4, 2007.05195 (Dong survey), 1608.08747 (Ok and Perrett), 1202.0313 (Goldberg and Jerrum), math/0205047 (Jackson)"
+    }
+   ],
+   "closestPriorWork": "Jacobsen and Salas 2013 (the conjecture; real flow roots above five, the largest exhibited about 5.16534 for G(119,7)); Dong 2019 survey (Conjectures 7.5, 7.6)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no earlier disproof found in the citing works or by search; search of limited scope, not proof of novelty; no priority claim"
+  },
+  {
+   "claim": "Averaged construction with repetition: summing over all construction histories reduces to a transfer recurrence on integer partitions, certified in exact integer arithmetic",
+   "unit": "method",
+   "paperLocation": "Sections 3 and 4; Lemmas 7, 8, 10; Proposition 9",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "web search and Crossref bibliographic records",
+     "query": "Jacobsen Salas conjecture flow polynomial negative above six; real flow roots greater than 6; flow polynomial real roots bound counterexample"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Left to Solve open-problem page and linked contribution",
+     "query": "half-integral flow polynomial values (Mohar), negative-sum construction at q = 11/2"
+    }
+   ],
+   "closestPriorWork": "the public, Lean-checked Left to Solve contribution credited to JoshuaHobbes (negative sum over a family of simple graphs at q = 11/2); transfer-matrix methods for Potts and flow polynomials (Jacobsen and Salas 2013)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the negative-sum idea is the earlier contribution and is credited; the repetition, the partition state space and the certificate are the adaptation; no priority claim"
+  },
+  {
+   "claim": "Local density of flow roots and random-cluster zeros near any negative value above 2, and the slice dichotomy",
+   "unit": "proof",
+   "paperLocation": "Theorems 3 and 4, Section 6",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Semantic Scholar citing works",
+     "query": "all 17 works listed as citing arXiv:1009.4062 (Jacobsen and Salas), titles and abstracts checked for a disproof of Conjecture 1.9"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv full texts read",
+     "query": "arXiv:1009.4062v4, 2007.05195 (Dong survey), 1608.08747 (Ok and Perrett), 1202.0313 (Goldberg and Jerrum), math/0205047 (Jackson)"
+    }
+   ],
+   "closestPriorWork": "Ok and Perrett 2018 (two-terminal density route, pp. 9–10, and the observation that opposite flow signs would open the region q > 4, v < -q); Jackson 2003",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the route is Ok and Perrett's and is credited; completing it from a single negative graph is the contribution"
+  },
+  {
+   "claim": "#P-hardness of the sign of Z_G(q, v) for v <= -q wherever some graph is negative",
+   "unit": "proof",
+   "paperLocation": "Corollary 5, Section 7",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Semantic Scholar citing works",
+     "query": "all 17 works listed as citing arXiv:1009.4062 (Jacobsen and Salas), titles and abstracts checked for a disproof of Conjecture 1.9"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv full texts read",
+     "query": "arXiv:1009.4062v4, 2007.05195 (Dong survey), 1608.08747 (Ok and Perrett), 1202.0313 (Goldberg and Jerrum), math/0205047 (Jackson)"
+    }
+   ],
+   "closestPriorWork": "Goldberg and Jerrum 2014 (Lemma 2, Lemma 23, Remark 24, who anticipated generalised Petersen graphs here)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "Lemma 2 is used unchanged and cited; no priority claim"
+  },
+  {
+   "claim": "Exact flow polynomial of G(16,6) negative on (4.0252..., 4.2331...)",
+   "unit": "identification",
+   "paperLocation": "Theorem 6, Section 8",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "web search and Crossref bibliographic records",
+     "query": "Jacobsen Salas conjecture flow polynomial negative above six; real flow roots greater than 6; flow polynomial real roots bound counterexample"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "arXiv full texts read",
+     "query": "arXiv:1009.4062v4, 2007.05195 (Dong survey), 1608.08747 (Ok and Perrett), 1202.0313 (Goldberg and Jerrum), math/0205047 (Jackson)"
+    }
+   ],
+   "closestPriorWork": "Haggard, Pearce and Royle 2010 found the roots near 4.025 and 4.233 of G(16,6) (as reported by Jacobsen and Salas 2013); Goldberg and Jerrum 2014, Remark 24, suggested generalised Petersen graphs for 4 < q < 6",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the roots are known and credited; the exact sign certification and the density and hardness consequences on the interval are the contribution"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Jacobsen and Salas (2013), Is the five-flow conjecture almost false?, J. Combin. Theory Ser. B 103(4)",
+   "usedFor": "statement of the conjecture",
+   "readWhat": "arXiv:1009.4062v4, introduction and Conjecture 1.9 (p. 5)",
+   "evidenceLocator": "https://arxiv.org/abs/1009.4062v4",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Dong (2019), A survey on the study of real zeros of flow polynomials, J. Graph Theory 92(4)",
+   "usedFor": "Conjectures 7.5 and 7.6",
+   "readWhat": "arXiv:2007.05195, Section 7",
+   "evidenceLocator": "https://arxiv.org/abs/2007.05195",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Ok and Perrett (2018), Density of real zeros of the Tutte polynomial, Combin. Probab. Comput. 27(3)",
+   "usedFor": "two-terminal density route",
+   "readWhat": "arXiv:1608.08747, full text including pp. 9–10",
+   "evidenceLocator": "https://arxiv.org/abs/1608.08747",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Goldberg and Jerrum (2014), The complexity of computing the sign of the Tutte polynomial, SIAM J. Comput. 43(6)",
+   "usedFor": "Lemma 2 (hypotheses and problem definition), Lemma 23, Remark 24",
+   "readWhat": "arXiv:1202.0313, Sections 2.3 and the cited lemmas",
+   "evidenceLocator": "https://arxiv.org/abs/1202.0313",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Jackson (2003), Zeros of chromatic and flow polynomials of graphs, J. Geom. 76",
+   "usedFor": "girth criterion (Corollaries 39–40)",
+   "readWhat": "arXiv:math/0205047, flow-polynomial sections",
+   "evidenceLocator": "https://arxiv.org/abs/math/0205047",
+   "date": "2026-12-11"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "No explicit witness graph above six",
+   "closingQuestion": "Can a specific graph with a negative flow value above six be exhibited and its polynomial evaluated?",
+   "triedOrSearched": "derandomisation of the averaged construction considered (Section 9); none found",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "the certificate is an average over an astronomically large family; stated in the abstract, Section 9 and on every public surface"
+  },
+  {
+   "limitation": "Boundedness of real flow roots (Dong Conjecture 7.6)",
+   "closingQuestion": "Are real flow roots bounded, and does the construction threshold grow without bound?",
+   "triedOrSearched": "floating-point eigenvalue heuristics for N up to 60 (Section 9)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "heuristics only; listed as open in Section 9"
+  },
+  {
+   "limitation": "Larger socket counts not certified",
+   "closingQuestion": "Can the exact certificate be extended to N = 54 or 60 to certify larger thresholds?",
+   "triedOrSearched": "certified N = 46 and 48",
+   "estimatedCost": "days of exact computation",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed as a next project in Section 9"
+  },
+  {
+   "limitation": "Not formalised",
+   "closingQuestion": "Can the certificate and the reduction be checked in a proof assistant?",
+   "triedOrSearched": "none at release",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed as a next project in Section 9"
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (five-role review, AI proof audits by a second system, lead)",
+  "date": "2026-12-11",
+  "proposals": [
+   "consequences between four and six",
+   "independent confirmation of the certificate integers",
+   "larger thresholds"
+  ],
+  "actions": [
+   "G(16,6) interval proved (Theorem 6)",
+   "independent multi-modular CRT recomputation added (Section 4.1)",
+   "larger socket counts listed as a next project; heuristics labelled as such"
+  ]
+ }
+}

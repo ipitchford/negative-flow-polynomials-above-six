@@ -1,0 +1,18 @@
+# Heuristic floating-point power iteration (code/eig.cpp, shift 100; 3000 iterations for N <= 54 via code/eigen_table.sh; the N = 60 rows come from an earlier run of the same program, initial state 3;3^19). Not part of any proof.
+N 42 q 6.00000 states 37338 lambda_plus 131.241354 lambda_minus -132.385219 ratio |l-|/l+ 1.008716
+N 42 q 6.10000 states 37338 lambda_plus 135.178950 lambda_minus -132.007471 ratio |l-|/l+ 0.976539
+N 42 q 6.20000 states 37338 lambda_plus 139.122823 lambda_minus -131.631379 ratio |l-|/l+ 0.946152
+N 46 q 6.00000 states 75175 lambda_plus 144.041239 lambda_minus -147.623264 ratio |l-|/l+ 1.024868
+N 46 q 6.10000 states 75175 lambda_plus 148.363154 lambda_minus -147.235521 ratio |l-|/l+ 0.992400
+N 46 q 6.20000 states 75175 lambda_plus 152.691949 lambda_minus -146.849462 ratio |l-|/l+ 0.961737
+N 48 q 6.00000 states 105558 lambda_plus 150.441189 lambda_minus -155.263088 ratio |l-|/l+ 1.032052
+N 48 q 6.10000 states 105558 lambda_plus 154.955263 lambda_minus -154.870622 ratio |l-|/l+ 0.999454
+N 48 q 6.20000 states 105558 lambda_plus 159.476519 lambda_minus -154.479855 ratio |l-|/l+ 0.968668
+N 54 q 6.00000 states 281589 lambda_plus 169.641063 lambda_minus -178.253538 ratio |l-|/l+ 1.050769
+N 54 q 6.10000 states 281589 lambda_plus 174.731612 lambda_minus -177.847840 ratio |l-|/l+ 1.017834
+N 54 q 6.20000 states 281589 lambda_plus 179.830249 lambda_minus -177.443882 ratio |l-|/l+ 0.986730
+N 46 q 6.01000 states 75175 lambda_plus 144.473109 lambda_minus -147.584413 ratio |l-|/l+ 1.021536
+N 46 q 6.05000 states 75175 lambda_plus 146.201311 lambda_minus -147.429180 ratio |l-|/l+ 1.008398
+N 60 q 6.10000 states 715220 lambda_plus 194.507987 lambda_minus -200.916254 ratio |l-|/l+ 1.032946
+N 60 q 6.20000 states 715220 lambda_plus 200.184004 lambda_minus -200.500288 ratio |l-|/l+ 1.001580
+N 60 q 6.30000 states 715220 lambda_plus 205.868501 lambda_minus -200.086065 ratio |l-|/l+ 0.971912

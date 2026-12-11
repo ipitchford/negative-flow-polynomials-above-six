@@ -1,0 +1,76 @@
+{
+ "title": "Negative flow polynomials above six: a certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> A certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences.</p><p><strong>Context.</strong> The flow polynomial of a graph counts the ways to place nonzero values from a group of order q on its edges so that the values balance at every vertex; it is a polynomial in q. Seymour's six-flow theorem (1981) makes it positive at q = 6, 7, 8, ... for every bridgeless graph. Jacobsen and Salas (2013, Conjecture 1.9 of arXiv:1009.4062v4) conjectured that it is positive at every real q &gt;= 6; Dong's 2019 survey lists this as Conjecture 7.5 and asks whether any finite bound on real flow roots exists (Conjecture 7.6).</p><p><strong>Results.</strong> (1) The Jacobsen–Salas conjecture is false: some simple, connected, cubic, cyclically 4-edge-connected graph of girth at least 7 with at most 3,816 vertices has a negative flow polynomial at q = 601/100 (Theorem 1), and one with at most 5,216 vertices is negative at q = 121/20 (Theorem 2). The proof is an exact integer certificate that the sum of flow polynomials over an explicit, very large family of graphs is negative (a transfer recurrence on about 75,000 partition states), followed by a smallest-counterexample argument. No explicit witness graph is given; the certificate proves existence. (2) Wherever some graph is negative at q0 &gt; 2, simple real flow roots are dense near q0 and zeros of the random-cluster polynomial Z_G(q, v) are dense in the region v &lt; -q near q0 (Theorem 3); for real q &gt; 2 either every graph satisfies (-1)^|E| Z_G(q, v) &gt; 0 for all v &lt; -q or the density holds (Theorem 4). This completes a route sketched by Ok and Perrett (2018). (3) At such q (rational, not an integer) computing the sign of Z_G(q, v) for rational v &lt;= -q is #P-hard, including the sign of the flow polynomial at 601/100 and 121/20 (Corollary 5, using Lemma 2 of Goldberg and Jerrum 2014). (4) The exact flow polynomial of the generalised Petersen graph G(16,6) is negative between its two roots above four, 4.0252... and 4.2331..., so the density and hardness statements hold on that whole interval (Theorem 6).</p><p><strong>Related work.</strong> The construction adapts a public, Lean-checked Left to Solve contribution credited to JoshuaHobbes, which answered Mohar's question at q = 11/2; nothing in this package depends on it. The density route was sketched by Ok and Perrett (2018); the hardness lemma is Lemma 2 of Goldberg and Jerrum (2014), who anticipated generalised Petersen graphs in this role. Seymour's integer six-flow theorem is untouched. No priority claim is made.</p><p><strong>Scope and assurance.</strong> No explicit graph with a negative flow value above six is given. Whether real flow roots are bounded (Dong's Conjecture 7.6) remains open. The eigenvalue estimates of Sections 4 and 9, which suggest that the construction reaches further as it grows, are floating-point heuristics, not results. The scripts check finite statements only. Unrefereed candidate. Assurance: AI-assisted, internally checked, not peer reviewed, not formalised. Checks: line-by-line rederivation by the lead; a brute-force check of the recurrence against flow polynomials of 285,675 small graphs; an independently written multi-modular recomputation that confirms both large certificate integers exactly by the Chinese remainder theorem; a byte-identical replay of the full C++ certificate computations by the lead; a structured AI-assisted review and AI proof audits by a second system; and a clean replay of the quick checks at release. These are AI-assisted checks, not peer review.</p><p><strong>Author and licences.</strong> Anonymous. Text, figures, recorded outputs and documentation: CC0-1.0. Code: MIT. Fonts embedded in the PDF keep their own licence (licences/GUST-FONT-LICENSE.txt). No third-party data are used.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-11",
+ "doi": "10.5281/zenodo.25091140",
+ "keywords": [
+  "flow polynomial",
+  "Tutte polynomial",
+  "Potts model",
+  "random-cluster model",
+  "real roots",
+  "Jacobsen–Salas conjecture",
+  "counterexample",
+  "computer-assisted proof",
+  "#P-hardness",
+  "generalised Petersen graph"
+ ],
+ "notes": "Text, figures, recorded outputs and documentation CC0-1.0; code MIT; embedded fonts under their own licence (licences/).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/negative-flow-polynomials-above-six/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/negative-flow-polynomials-above-six/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1002/jgt.22458",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/12088330X",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jctb.2013.06.001",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/1824801.1824802",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s00022-003-1694-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0963548318000019",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0095-8956(81)90058-7",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ]
+}

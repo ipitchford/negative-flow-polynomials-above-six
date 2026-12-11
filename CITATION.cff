@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Negative flow polynomials above six: a certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences"
+abstract: "Unrefereed research candidate. A certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences. The flow polynomial of a graph counts the ways to place nonzero values from a group of order q on its edges so that the values balance at every vertex; it is a polynomial in q. Seymour's six-flow theorem (1981) makes it positive at q = 6, 7, 8, ... for every bridgeless graph. Jacobsen and Salas (2013, Conjecture 1.9 of arXiv:1009.4062v4) conjectured that it is positive at every real q >= 6; Dong's 2019 survey lists this as Conjecture 7.5 and asks whether any finite bound on real flow roots exists (Conjecture 7.6). (1) The Jacobsen–Salas conjecture is false: some simple, connected, cubic, cyclically 4-edge-connected graph of girth at least 7 with at most 3,816 vertices has a negative flow polynomial at q = 601/100 (Theorem 1), and one with at most 5,216 vertices is negative at q = 121/20 (Theorem 2). The proof is an exact integer certificate that the sum of flow polynomials over an explicit, very large family of graphs is negative (a transfer recurrence on about 75,000 partition states), followed by a smallest-counterexample argument. No explicit witness graph is given; the certificate proves existence. (2) Wherever some graph is negative at q0 > 2, simple real flow roots are dense near q0 and zeros of the random-cluster polynomial Z_G(q, v) are dense in the region v < -q near q0 (Theorem 3); for real q > 2 either every graph satisfies (-1)^|E| Z_G(q, v) > 0 for all v < -q or the density holds (Theorem 4). This completes a route sketched by Ok and Perrett (2018). (3) At such q (rational, not an integer) computing the sign of Z_G(q, v) for rational v <= -q is #P-hard, including the sign of the flow polynomial at 601/100 and 121/20 (Corollary 5, using Lemma 2 of Goldberg and Jerrum 2014). (4) The exact flow polynomial of the generalised Petersen graph G(16,6) is negative between its two roots above four, 4.0252... and 4.2331..., so the density and hardness statements hold on that whole interval (Theorem 6). Scope: No explicit graph with a negative flow value above six is given. Whether real flow roots are bounded (Dong's Conjecture 7.6) remains open. The eigenvalue estimates of Sections 4 and 9, which suggest that the construction reaches further as it grows, are floating-point heuristics, not results. The scripts check finite statements only. Unrefereed candidate."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25091140"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25091140"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25091139"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/negative-flow-polynomials-above-six"
+url: "https://evidencepress.org/releases/negative-flow-polynomials-above-six/"
+license:
+  - CC0-1.0
+  - MIT
+license-url: "https://github.com/ipitchford/negative-flow-polynomials-above-six/blob/main/LICENSE.md"
+keywords:
+  - "flow polynomial"
+  - "Tutte polynomial"
+  - "Potts model"
+  - "random-cluster model"
+  - "real roots"
+  - "Jacobsen–Salas conjecture"
+  - "counterexample"
+  - "computer-assisted proof"
+  - "#P-hardness"
+  - "generalised Petersen graph"
+preferred-citation:
+  type: article
+  title: "Negative flow polynomials above six: a certified disproof of the Jacobsen–Salas conjecture, with density and complexity consequences"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25091140"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

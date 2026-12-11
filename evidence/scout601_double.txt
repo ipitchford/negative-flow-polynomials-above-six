@@ -1,0 +1,23 @@
+# Non-rigorous double-precision evaluation of the same recurrence (code/scout.cpp): ./scout 46 601 100 2000 100 3 3 3 3 3 3 3 3 3 3 3 3 3 3 4. Exact sign at round 1900 is negative (certificate.log); double precision reports positive.
+states 75175 nnz 1114999 q 6.010000
+round 100 sign 1 rel 7.058e-12 log2scale 865.3
+round 200 sign 1 rel 7.079e-12 log2scale 1582.8
+round 300 sign 1 rel 7.079e-12 log2scale 2300.2
+round 400 sign 1 rel 7.079e-12 log2scale 3017.7
+round 500 sign 1 rel 7.080e-12 log2scale 3735.2
+round 600 sign 1 rel 7.088e-12 log2scale 4452.6
+round 700 sign 1 rel 7.155e-12 log2scale 5170.1
+round 800 sign 1 rel 7.716e-12 log2scale 5887.6
+round 900 sign 1 rel 1.244e-11 log2scale 6605.0
+round 1000 sign 1 rel 5.224e-11 log2scale 7322.5
+round 1100 sign 1 rel 3.874e-10 log2scale 8040.0
+round 1200 sign 1 rel 3.209e-09 log2scale 8757.4
+round 1300 sign 1 rel 2.697e-08 log2scale 9474.9
+round 1400 sign 1 rel 2.271e-07 log2scale 10192.4
+round 1500 sign 1 rel 1.912e-06 log2scale 10909.8
+round 1600 sign 1 rel 1.610e-05 log2scale 11627.3
+round 1700 sign 1 rel 1.356e-04 log2scale 12344.8
+round 1800 sign 1 rel 1.142e-03 log2scale 13062.2
+round 1900 sign 1 rel 9.614e-03 log2scale 13779.7
+round 2000 sign 1 rel 8.095e-02 log2scale 14497.2
+final sign 1 flips 1087 lastflip 2000

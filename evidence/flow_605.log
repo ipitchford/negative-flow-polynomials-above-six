@@ -1,0 +1,32 @@
+sockets 48 q 121/20 rounds 2600
+states 105558 nonzeros 1610523 bound 4700
+terminal_unshifted 658242388471297504745424955643146317013392717854847959040000000000
+round 100 sign 1 magnitude_bits 1728 error_bits 24
+round 200 sign 1 magnitude_bits 1686 error_bits 44
+round 300 sign 1 magnitude_bits 1643 error_bits 63
+round 400 sign 1 magnitude_bits 1601 error_bits 83
+round 500 sign 1 magnitude_bits 1559 error_bits 103
+round 600 sign 1 magnitude_bits 1516 error_bits 123
+round 700 sign 1 magnitude_bits 1474 error_bits 143
+round 800 sign 1 magnitude_bits 1432 error_bits 163
+round 900 sign 1 magnitude_bits 1389 error_bits 182
+round 1000 sign 1 magnitude_bits 1347 error_bits 202
+round 1100 sign 1 magnitude_bits 1304 error_bits 222
+round 1200 sign 1 magnitude_bits 1262 error_bits 242
+round 1300 sign 1 magnitude_bits 1220 error_bits 262
+round 1400 sign 1 magnitude_bits 1177 error_bits 282
+round 1500 sign 1 magnitude_bits 1135 error_bits 302
+round 1600 sign 1 magnitude_bits 1093 error_bits 321
+round 1700 sign 1 magnitude_bits 1050 error_bits 341
+round 1800 sign 1 magnitude_bits 1008 error_bits 361
+round 1900 sign 1 magnitude_bits 966 error_bits 381
+round 2000 sign 1 magnitude_bits 923 error_bits 401
+round 2100 sign 1 magnitude_bits 881 error_bits 421
+round 2200 sign 1 magnitude_bits 839 error_bits 440
+round 2300 sign 1 magnitude_bits 796 error_bits 460
+round 2400 sign 1 magnitude_bits 754 error_bits 480
+round 2500 sign 1 magnitude_bits 709 error_bits 500
+round 2600 sign -1 magnitude_bits 671 error_bits 520
+value -5150566967112173139796771148528047185089166211173291394328908190612480239976138436091672755397533440126549266104193914736428311650461426900937545959600099316567450922953992261433371001741060480799025625
+error 2183164597796319494840638215847503969593535857191245879745527277158832335854533412805532600635408642079783670746969603122816859677717448101900155837012855310
+PASS: sum of flow polynomials is strictly negative.

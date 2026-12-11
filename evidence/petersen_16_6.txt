@@ -1,0 +1,19 @@
+G(16,6): 32 vertices, 48 edges, frontier width 9
+flow polynomial coefficients (q^0..q^deg): [-467261664, 2102620856, -4444083942, 5963040905, -5744219492, 4231960800, -2469503756, 1163808872, -447347808, 140697622, -36125038, 7513832, -1248368, 161956, -15824, 1096, -48, 1]
+polynomial confirmed at 3 further integers, with two vertex orders
+distinct real roots in (4,infinity]: 2
+distinct real roots in (4,10063/2500]: 0
+distinct real roots in (10063/2500,40253/10000]: 1
+distinct real roots in (40253/10000,42331/10000]: 0
+distinct real roots in (42331/10000,10583/2500]: 1
+distinct real roots in (10583/2500,5]: 0
+distinct real roots in (5,infinity]: 0
+Sturm chain ends in a nonzero constant (all roots simple): True
+Phi(4) sign +  ~ 480
+Phi(10063/2500) sign +  ~ 0.365624
+Phi(40253/10000) sign -  ~ -1.41706
+Phi(41/10) sign -  ~ -997.8
+Phi(42331/10000) sign -  ~ -1.31041
+Phi(10583/2500) sign +  ~ 1.56998
+Phi(43/10) sign +  ~ 3073.84
+PASS

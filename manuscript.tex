@@ -1,0 +1,590 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,array,tabularx}
+\usepackage{tikz,float}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{accent}{HTML}{67415D}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Negative flow polynomials above six},pdfauthor={Anonymous}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\Phi}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\St}[2]{[#1\,;\,#2]}
+\newcommand{\Q}{q_\star}
+\newcommand{\CRTPRIMES}{$896$ and $1{,}040$}\newcommand{\CRTTIME}{1{,}151 + 2{,}896}
+\newcommand{\PETTIME}{111}
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-7mm}\textbf{Negative flow polynomials above six}\\[4pt]
+\large A certified disproof of the Jacobsen--Salas conjecture,\\ with density and complexity consequences}
+\author{Anonymous}
+\date{11 December 2026\\[2pt]{\small Version 0.1.0-candidate \quad DOI \url{https://doi.org/10.5281/zenodo.25091140}}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The flow polynomial $\F_G(q)$ of a graph $G$ counts nowhere-zero flows with values in a group of order $q$, and it is a polynomial in $q$. Seymour's six-flow theorem makes it positive at every integer $q\ge 6$ for graphs without bridges. Jacobsen and Salas conjectured in 2013 that it is positive at every \emph{real} $q\ge 6$. We show that this conjecture is false. There is a simple, connected, cubic graph with at most $3{,}816$ vertices, girth at least seven and no small cut separating two cycles, whose flow polynomial is negative at $q=6.01$; a second graph of the same kind, with at most $5{,}216$ vertices, is negative at $q=6.05$. Each graph therefore has a real flow root between that value and seven. The proof is computer-assisted but exact: it evaluates the sum of the flow polynomials of an explicit, very large finite family of graphs, shows that the sum is negative, and concludes that some member is negative. The sum is computed by a transfer matrix on integer partitions, and its sign is certified twice in integer arithmetic and once more by an independent multi-modular recomputation; no specific graph is identified. Building on remarks of Ok and Perrett and of Goldberg and Jerrum, we then show that wherever some graph has a negative flow value at $q>2$, simple real flow roots are dense nearby, zeros of the random-cluster polynomial are dense in the region $v<-q$, and computing the sign of these polynomials is $\#\mathrm{P}$-hard. Applied to an exact computation of the flow polynomial of the generalised Petersen graph $G(16,6)$, the same argument shows that real flow roots are dense in a whole interval above four. AI-assisted; internally checked; not peer reviewed; not formalised.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+This section explains the problem for a reader outside the area, states what was known, and says what is new and how the paper is organised.
+
+\paragraph{Flows and their polynomial.}
+Orient each edge of a finite graph $G$ and label it with a nonzero element of an abelian group of order $q$, so that at every vertex the labels entering sum to the labels leaving. Such a labelling is a \emph{nowhere-zero $q$-flow}. Tutte showed that the number of them depends only on $q$, not on the group, and is a polynomial in $q$: the \emph{flow polynomial} $\F_G(q)$. For planar graphs, flows are dual to proper colourings, so flow questions generalise colouring questions to all graphs. A graph with a \emph{bridge} (an edge whose removal disconnects its component) has no nowhere-zero flow, so attention is on bridgeless graphs. Tutte's five-flow conjecture says that $\F_G(5)>0$ for every bridgeless $G$; Seymour proved $\F_G(6)>0$ \cite{Seymour}, and hence $\F_G(q)>0$ at every integer $q\ge 6$.
+
+\paragraph{Real roots.}
+Because $\F_G$ is a polynomial, one can ask where its \emph{real} roots lie, as has long been done for chromatic polynomials. Welsh conjectured that bridgeless graphs have no flow roots in $(4,\infty)$; Haggard, Pearce and Royle \cite{HPR} found roots near $4.025$ and $4.233$ for the generalised Petersen graph $G(16,6)$ and proposed $[5,\infty)$ instead (as reported in \cite{JS}); Jacobsen and Salas \cite{JS} found roots above five (the largest they exhibit is about $5.16534$, for $G(119,7)$, with an accumulation point near $5.235261$) and proposed the following weaker statement.
+
+\begin{quote}
+\textbf{Conjecture} (Jacobsen and Salas \cite[Conjecture 1.9]{JS}; Dong's survey \cite[Conjecture 7.5]{Dong}). For any bridgeless graph $G$, $\F_G(q)>0$ for all real $q\in[6,\infty)$.
+\end{quote}
+
+Jacobsen and Salas noted that if this fails it is plausible that real flow roots are unbounded, and Dong \cite[Conjecture 7.6]{Dong} asked the weaker question whether some constant $c$ makes $\F_G(q)>0$ for all bridgeless $G$ and all $q\ge c$. Two classical facts frame the search. Jackson, extending an argument of Oxley, showed that if every $3$-edge-connected minor of a bridgeless graph has a cycle of length at most $d$, then its flow polynomial is positive on $(d,\infty)$ \cite[Corollary 39]{Jackson}; consequently a bridgeless graph on $n$ vertices has no real flow root above $2\log_2 n$ \cite[Corollary 40]{Jackson}. So large real flow roots require high girth, and a root above six needs at least nine vertices (in practice, far more). Proposition~\ref{minimal} below is a cubic, minimal-counterexample form of the girth principle.
+
+\paragraph{What this paper shows.}
+\begin{enumerate}
+\item The Jacobsen--Salas conjecture is false (Theorems~\ref{main} and~\ref{main605}). At $q=6.01$ and at $q=6.05$ some simple, connected, cubic graph of girth at least seven, with no cut of at most three edges separating two cycles, has a negative flow polynomial. Dong's question about a finite bound remains open.
+\item Wherever some graph has $\F_G(q_0)<0$ with $q_0>2$, simple real flow roots are dense near $q_0$, zeros of the random-cluster polynomial are dense in the region $v<-q$ near $q_0$, and the sign of these polynomials is $\#\mathrm P$-hard to compute (Theorems~\ref{strip} and~\ref{dichotomy}, Corollary~\ref{complex}). This completes, locally, a route sketched by Ok and Perrett \cite[pp.~9--10]{OP} and the scenario anticipated by Goldberg and Jerrum \cite[Remark 24]{GJ}.
+\item An exact computation of $\F_{G(16,6)}$ turns these local statements into a statement on a whole interval: real flow roots are dense in an explicit interval above four, and the sign problem is $\#\mathrm P$-hard at every nonintegral rational point of it (Theorem~\ref{petersen}).
+\end{enumerate}
+
+\paragraph{The idea of the proof in one paragraph.}
+Computing $\F_G(6.01)$ for one graph with thousands of vertices is out of reach. Instead we fix a simple random-looking way of growing a cubic graph: start from a few vertices with free ``sockets'' (half-edges), repeatedly attach two new vertices to a distinguished socket and an arbitrarily chosen ordinary socket, and finally pair up all remaining sockets. We add up the flow polynomials of \emph{all} graphs this process can produce, counted with multiplicity. Writing the flow polynomial as an average over random vertex colourings, the sum collapses: after averaging, only the sizes of groups of sockets forced to share a colour matter. The sum therefore obeys a linear recurrence on integer partitions with about $10^5$ states, which a computer evaluates exactly. The result at $q=6.01$ is negative, so at least one graph in the family is negative. A minimal counterexample argument then upgrades ``some graph'' to a small, highly connected, high-girth cubic graph.
+
+\paragraph{Prior work and credit.}
+The method adapts a construction used in a public Lean contribution by JoshuaHobbes on the Left to Solve platform \cite{Seed}, which answers Mohar's question \cite{Mohar} about positivity at $q=11/2$ with a negative sum over a family of simple graphs on $1{,}198$ vertices. That construction visits each ordinary position once per layer; here every ordinary socket may be chosen at every round, repetition included, and all final pairings are summed. This removes the distinction between visited and unvisited positions and makes the state space a set of integer partitions. That result is checked by the Lean kernel; nothing in the present paper is formalised, and every transfer coefficient below is derived from first principles without reference to the earlier computation. The density argument follows the two-terminal approach of Ok and Perrett \cite{OP}, who identified the region $q>4$, $v<-q$ as the one region of a density conjecture of Jackson and Sokal that their method could not reach and observed that a graph and an edge-deletion with opposite flow signs would open it. The hardness result uses the two-weight lemma of Goldberg and Jerrum \cite[Lemma 2]{GJ} unchanged.
+
+\paragraph{How the results were checked.}
+The certificate is an exact integer computation whose code and logs accompany the paper. It was replayed in a clean copy, with byte-identical output. The transfer recurrence was compared with brute-force flow polynomials of every graph the construction produces for small parameters (285{,}675 labelled graphs), and the two large integers were recomputed independently by multi-modular arithmetic from a transfer generated by different code. The proofs were read line by line and audited adversarially with AI assistance. The paper has not been peer reviewed and no part of it is formally verified; the scripts check finite statements only. \Cref{sec:checks} gives details.
+
+\paragraph{Roadmap.}
+\Cref{sec:results} states all results and gives the logical chain, a claims table and a notation table. \Cref{sec:sum} builds the averaged sum and its transfer recurrence. \Cref{sec:certificate} certifies its sign. \Cref{sec:witness} turns a negative sum into a structured cubic witness. \Cref{sec:density} proves the density theorem and the sign dichotomy, \cref{sec:complexity} the hardness result, and \cref{sec:petersen} the interval above four. \Cref{sec:limits} discusses limits and open problems. Long estimates and the computational record are in the appendices. A plain-English summary closes the paper.
+
+%======================================================================
+\section{Results, dependencies and notation}\label{sec:results}
+%======================================================================
+
+This section fixes definitions and states every result once, so that the rest of the paper can be read as a sequence of proofs.
+
+\paragraph{Graphs and the flow polynomial.}
+Graphs are finite and may have loops and parallel edges. For $G=(V,E)$ and $A\subseteq E$, let $c(A)$ be the number of components of the spanning subgraph $(V,A)$, isolated vertices included. Define
+\begin{equation}\label{def}
+ \F_G(q)=\sum_{A\subseteq E}(-1)^{|E|-|A|}\,q^{|A|-|V|+c(A)} .
+\end{equation}
+At a positive integer $q$ this counts nowhere-zero $\mathbb Z_q$-flows: inclusion--exclusion over the set of edges allowed to carry zero reduces to counting all flows on $(V,A)$, and these number $q^{|A|-|V|+c(A)}$ because values off a spanning forest are free and the forest values are then forced. Consequently $\F_G\equiv0$ if $G$ has a bridge, $\F_G$ is multiplicative over components, a loop contributes a factor $q-1$, and suppressing a vertex of degree two (replacing its two edges by one) does not change $\F_G$. If $G$ is bridgeless then only $A=E$ attains the top exponent in \eqref{def}, so $\F_G$ is monic of degree $|E|-|V|+c(E)$. An \emph{edge cut} is the set of edges between a vertex set $S$ and its complement; it \emph{separates two cycles} if both sides contain a cycle. A cubic graph is \emph{cyclically $4$-edge-connected} if it is connected and no cut of at most three edges separates two cycles.
+
+\paragraph{The random-cluster polynomial.}
+For real $q,v$ put $Z_G(q,v)=\sum_{A\subseteq E}q^{c(A)}v^{|A|}$, the multivariate-free Tutte or random-cluster polynomial. On the line $v=-q$,
+\begin{equation}\label{flowline}
+ Z_G(q,-q)=(-1)^{|E|}q^{|V|}\,\F_G(q),
+\end{equation}
+so the sign of $\F_G$ is the sign of $Z_G$ on the ``flow line'' up to a known factor.
+
+\paragraph{Statements.}
+
+\begin{theorem}\label{main}
+Let $\Q=601/100$. There is a simple cubic graph $G$ with at most $3{,}816$ vertices, cyclically $4$-edge-connected and of girth at least seven, such that $\F_G(\Q)<0$. Consequently $G$ has real flow roots in $(6,\Q)$ and in $(\Q,7)$, and the Jacobsen--Salas conjecture is false.
+\end{theorem}
+
+\begin{theorem}\label{main605}
+The same holds at $q_1=121/20=6.05$ with at most $5{,}216$ vertices.
+\end{theorem}
+
+The flow roots follow from the intermediate value theorem, since Seymour's theorem gives $\F_G(6)>0$ and $\F_G(7)>0$ for bridgeless $G$. Without Seymour's theorem one still gets a root in $(\Q,7]$, because $\F_G(7)\ge0$ counts flows.
+
+\begin{theorem}[Local density]\label{strip}
+Let $q_0>2$ and suppose some graph $H$ has $\F_H(q_0)<0$. Then for every $\varepsilon>0$ and every $g\ge 3$:
+\begin{enumerate}
+\item[(a)] there is a simple, connected, bridgeless graph of girth at least $g$ with a simple flow root in $(q_0-\varepsilon,q_0+\varepsilon)$;
+\item[(b)] for every $v_0<-q_0$ there are such graphs whose polynomial $Z_G(q_0,\cdot)$ has a simple zero in $(v_0-\varepsilon,v_0+\varepsilon)$, and such graphs whose polynomial $Z_G(\cdot,v_0)$ has a simple zero in $(q_0-\varepsilon,q_0+\varepsilon)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sign dichotomy for a slice]\label{dichotomy}
+Fix real $q>2$. Exactly one of the following holds.
+\begin{enumerate}
+\item No graph has $\F_G(q)<0$. Then $(-1)^{|E|}Z_G(q,v)>0$ for every graph $G$ and every $v<-q$.
+\item Some graph has $\F_G(q)<0$. Then the conclusions of Theorem~\ref{strip} hold at $q$.
+\end{enumerate}
+Consequently, the closure of the set of simple real flow roots in $(2,\infty)$ equals the closure in $(2,\infty)$ of the set $\mathcal N=\{q>2:\ \F_G(q)<0\text{ for some graph }G\}$.
+\end{theorem}
+
+\begin{cor}[Complexity]\label{complex}
+Let $q>2$ be rational and not an integer, and $v\le -q$ rational. If $q\notin\mathcal N$, the sign of $Z_G(q,v)$ is computable in polynomial time. If $q\in\mathcal N$, it is $\#\mathrm P$-hard under polynomial-time Turing reductions, even for simple connected bridgeless graphs of any fixed minimum girth. In particular, computing the sign of $\F_G(601/100)$ or $\F_G(121/20)$ is $\#\mathrm P$-hard.
+\end{cor}
+
+\begin{theorem}[An interval above four]\label{petersen}
+The flow polynomial of the generalised Petersen graph $G(16,6)$ has exactly two real roots $r_1<r_2$ in $(4,\infty)$, with $4.0252<r_1<4.0253$ and $4.2331<r_2<4.2332$, and it is negative on $(r_1,r_2)$. Consequently, for every $q_0\in(r_1,r_2)$ the conclusions of Theorem~\ref{strip} hold; in particular every open subinterval of $(r_1,r_2)$ contains simple flow roots of simple, connected, bridgeless graphs of any prescribed girth, zeros of $Z_G$ are dense in $\{(q,v):r_1<q<r_2,\ v<-q\}$, and for every nonintegral rational $q\in(r_1,r_2)$ and rational $v\le-q$ the sign of $Z_G(q,v)$ is $\#\mathrm P$-hard.
+\end{theorem}
+
+\paragraph{How the results depend on each other.}
+Theorems~\ref{main}--\ref{main605} rest on three ingredients: the transfer recurrence of \cref{sec:sum} (Lemma~\ref{colour}, Lemma~\ref{rules}, Proposition~\ref{transfer}); the integer certificate of \cref{sec:certificate} (Lemma~\ref{sign}); and the reduction to a structured witness in \cref{sec:witness} (Lemma~\ref{split}, Proposition~\ref{minimal}). Theorems~\ref{strip}--\ref{dichotomy} use only the existence of one negative graph; they do not depend on the certificate. Corollary~\ref{complex} combines Theorem~\ref{strip} with \cite[Lemma 2]{GJ}. Theorem~\ref{petersen} combines Theorem~\ref{strip} with an exact computation independent of the certificate. Appendix~\ref{app:radii} adds a quantitative remark: the certified sums stay negative on explicit (very short) intervals around $6.01$ and $6.05$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.1cm}>{\raggedright}p{2.5cm}>{\raggedright}p{2.2cm}X@{}}
+\toprule
+Claim & Status & Proved in & How checked\\
+\midrule
+Thm~\ref{main}, Thm~\ref{main605}: negative flow values at $6.01$, $6.05$ & Proved; computer-assisted & \S\S\ref{sec:sum}--\ref{sec:witness} & Exact certificate replayed byte for byte; independent multi-modular recomputation; brute-force check of the recurrence on $285{,}675$ small graphs; hand and adversarial reading\\
+Thm~\ref{strip}: local density & Proved & \S\ref{sec:density} & Hand proof; adversarial reading\\
+Thm~\ref{dichotomy}: slice dichotomy & Proved & \S\ref{sec:density} & Hand proof\\
+Cor~\ref{complex}: $\#\mathrm P$-hardness & Proved, using \cite[Lemma 2]{GJ} & \S\ref{sec:complexity} & Hypotheses compared with the source\\
+Thm~\ref{petersen}: interval above four & Proved; computer-assisted & \S\ref{sec:petersen} & Exact polynomial by one frontier algorithm, re-evaluated with two vertex orders; Sturm sequences in exact arithmetic\\
+Growth of the threshold with the number of sockets & Numerical observation only; not a claim & \S\ref{sec:limits} & Floating-point eigenvalue estimates\\
+\bottomrule
+\end{tabularx}
+\caption{Claims, status and checks.}\label{tab:claims}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\F_G(q)$ & flow polynomial, \eqref{def}\\
+$Z_G(q,v)$ & random-cluster (Tutte) polynomial; $Z_G(q,-q)=(-1)^{|E|}q^{|V|}\F_G(q)$\\
+$K(x,y)$ & colour kernel $q\ind_{x=y}-1$ (Lemma~\ref{colour})\\
+socket & a half-edge still to be attached; $N$ = number of sockets (even, constant)\\
+hub & one distinguished socket\\
+round & one step of the construction (Figure~\ref{fig:round}); $t$ = number of rounds\\
+block & a set of sockets whose vertices are forced to share a colour\\
+$\St hP$ & state: hub block of size $h$, other block sizes the multiset $P$ (parts $\ge2$)\\
+$A_t(h,P;q)$ & sum over all histories of $t$ rounds and all final pairings, \eqref{At}\\
+$B(P)$ & sum over all final pairings of sockets grouped as $P$\\
+$T$ & one-round transfer matrix, Proposition~\ref{transfer}\\
+$D,\ M=DT$ & denominator of $q$, integer matrix\\
+$3^{[13]}$ & thirteen parts equal to $3$\\
+$\mathcal N$ & set of $q>2$ at which some graph has negative flow value\\
+$a_U,b_U,R_U$ & two-terminal sums with terminals equal / different; $R_U=a_U/b_U$ (\S\ref{sec:density})\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}\label{tab:notation}
+\end{table}
+
+%======================================================================
+\section{An average over construction histories}\label{sec:sum}
+%======================================================================
+
+This section defines the family of graphs, writes the sum of their flow polynomials as an average over colourings, and derives the exact linear recurrence that the computer evaluates.
+
+\subsection{The construction}
+
+Start from a few vertices, each carrying some \emph{sockets} (half-edges not yet attached); let $N$ be the total number of sockets, even. One socket is the \emph{hub}. A \emph{round} chooses one of the $N-1$ ordinary sockets. If the hub sits at vertex $x$ and the chosen socket at vertex $y$ (possibly $y=x$), add two new vertices $r,s$ and three edges $xr$, $ys$, $rs$; then move the hub to $r$ and the chosen socket to $s$ (Figure~\ref{fig:round}). The degrees of $x$ and $y$ do not change, and $r,s$ end with degree three once their sockets are used. After $t$ rounds, choose a perfect matching of the $N$ sockets and join each matched pair by an edge. A \emph{history} is the word of $t$ choices together with the matching; there are $(N-1)^t(N-1)!!$ histories, each producing one multigraph. Different histories may give isomorphic or equal graphs; the sum counts each history once. Loops, parallel edges, bridges and disconnected graphs all occur.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,
+ v/.style={circle,fill=black,inner sep=1.6pt},
+ nv/.style={circle,draw=accent,fill=accent!25,inner sep=1.8pt},
+ hub/.style={-{Stealth[length=2.2mm]},very thick,accent},
+ sk/.style={-{Stealth[length=2mm]},thick}]
+\begin{scope}
+ \node[v,label=below:$x$] (x) at (0,0) {};
+ \node[v,label=below:$y$] (y) at (2.2,0) {};
+ \draw[hub] (x) -- ++(0.1,1) node[above] {\small hub};
+ \draw[sk] (y) -- ++(-0.1,1) node[above] {\small chosen};
+ \draw[sk,gray] (y) -- ++(0.6,0.8);
+ \draw[gray] (x) -- ++(-0.7,-0.5); \draw[gray] (x) -- ++(0.2,-0.8);
+ \draw[gray] (y) -- ++(0.7,-0.5);
+ \node at (1.1,-1.3) {before};
+\end{scope}
+\draw[-{Stealth},thick] (3.3,0.3) -- (4.3,0.3);
+\begin{scope}[xshift=5.3cm]
+ \node[v,label=below:$x$] (x) at (0,0) {};
+ \node[v,label=below:$y$] (y) at (2.2,0) {};
+ \node[nv,label=left:$r$] (r) at (0.4,1.3) {};
+ \node[nv,label=right:$s$] (s) at (1.8,1.3) {};
+ \draw[thick] (x) -- (r); \draw[thick] (y) -- (s); \draw[thick] (r) -- (s);
+ \draw[hub] (r) -- ++(0,0.9) node[above] {\small hub};
+ \draw[sk] (s) -- ++(0,0.9) node[above] {\small socket};
+ \draw[sk,gray] (y) -- ++(0.6,0.8);
+ \draw[gray] (x) -- ++(-0.7,-0.5); \draw[gray] (x) -- ++(0.2,-0.8);
+ \draw[gray] (y) -- ++(0.7,-0.5);
+ \node at (1.1,-1.3) {after};
+\end{scope}
+\end{tikzpicture}
+\caption{One round. The hub (at $x$) and a chosen ordinary socket (at $y$) are replaced by the path $x\,r\,s\,y$; the hub moves to $r$ and the chosen socket to $s$. If the chosen socket is also at $x$, then $y=x$.}\label{fig:round}
+\end{figure}
+
+For the certificate at $q=6.01$ we take $N=46$: one vertex with the hub and two ordinary sockets, thirteen vertices with three sockets and one vertex with four. Every vertex of every graph produced then has degree three, except one of degree four. For $q=6.05$ we take $N=48$ and sixteen vertices with three sockets each, so every graph produced is cubic.
+
+\subsection{The flow polynomial as an average}
+
+\begin{lemma}\label{colour}
+Let $q\ge2$ be an integer, and colour the vertices of $G$ independently and uniformly from $\{1,\dots,q\}$. With $K(x,y)=q\ind_{x=y}-1$,
+\[\F_G(q)=\E\prod_{xy\in E}K(x,y),\]
+where a loop at $x$ contributes $K(x,x)=q-1$.
+\end{lemma}
+\begin{proof}
+Expanding the product gives $\sum_{A\subseteq E}(-1)^{|E|-|A|}q^{|A|}\ind_{F(A)}$, where $F(A)$ is the event that the colours are constant on each component of $(V,A)$. That event has probability $q^{c(A)-|V|}$, which gives \eqref{def}.
+\end{proof}
+
+Summing Lemma~\ref{colour} over histories, the sum we study is
+\begin{equation}\label{At}
+ A_t(q)=\sum_{\text{histories}}\F_{G}(q)=\sum_{\text{histories}}\E\prod_{xy\in E(G)}K(x,y),
+\end{equation}
+a polynomial in $q$. The point of the colour form is that it can be evaluated edge by edge as the graph is built. Two elementary rules make this possible.
+
+\begin{lemma}[Two averaging rules]\label{rules}
+Let $X,Y$ be independent uniform colours, and let $f$ be any function.
+\begin{enumerate}
+\item[(i)] \emph{Identification.} $\E[q\ind_{X=Y}f(X,Y)]=\E[f(X,X)]$. Thus a factor $q\ind_{X=Y}$ between two independent colours merges them with net weight $1$; between two colours already forced equal it is simply the constant $q$.
+\item[(ii)] \emph{Free singleton.} If $Z$ is independent of $X$, then $\E_X[K(X,Z)]=0$. Hence if the only remaining factor involving a colour $X$ is $K(X,Z)$ with $Z$ a different colour, independent of $X$, the whole expectation vanishes. (A loop factor $K(X,X)=q-1$ does not vanish; a block with a single socket always gives a factor of the first kind.)
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) $\E[q\ind_{X=Y}f(X,Y)]=q\sum_{x}q^{-2}f(x,x)=\E f(X,X)$. (ii) $\E_X[q\ind_{X=Z}-1]=q\cdot q^{-1}-1=0$.
+\end{proof}
+
+\subsection{States and the transfer recurrence}
+
+At any moment of the construction, expand the $K$-factors of the edges already built as in Lemma~\ref{colour} and apply rule~(i). Each resulting term imposes a partition of the current vertices into colour classes with independent uniform colours. A class that carries no socket appears in no future factor, so its colour can be averaged out with weight one. What remains is a partition of the $N$ sockets into \emph{blocks} (the sockets of one colour class), with one block containing the hub. By rule~(ii), a block with exactly one socket makes the remaining sum zero: its colour enters exactly one future edge factor. Finally, the sum over all continuations is unchanged by relabelling sockets, because every ordinary socket may be chosen at every round and every matching is summed. Hence the sum over the remaining $t$ rounds and the final matching depends only on the size $h$ of the hub block and the multiset $P$ of the other block sizes. We write it $A_t(h,P;q)$, or $\St hP$ when $t$ is clear. Blocks of size one give zero and blocks of size zero are deleted, so states have $h\ge2$ and all parts of $P$ at least two; with $N$ sockets there are $p(N-2)$ states, where $p$ is the partition function (partitions of $N-h$ into parts $\ge2$, summed over $h$, telescope to $p(N-2)$).
+
+\paragraph{The final matching.}
+Let $B(P)$ be the sum, over all perfect matchings of the sockets, of the expected product of the $K$-factors of the matching edges, when the sockets are grouped into independent colour blocks of sizes $P$. Then $A_0(h,P)=B(P\cup\{h\})$ and $B(\varnothing)=1$. Fix one socket in a block of size $k$ and let $R$ be the other blocks. Its partner lies in the same block ($k-1$ choices, factor $K(X,X)=q-1$) or in another block of size $\ell$ ($\ell$ choices for each such block). In the second case write $K=q\ind_{=}-1$ and apply rule~(i): merging gives a block of size $k+\ell-2$, keeping them separate gives blocks $k-1$ and $\ell-1$. Thus
+\begin{equation}\label{cap}
+ B(\{k\}\cup R)=(k-1)(q-1)\,B(\{k-2\}\cup R)+\sum_{\ell\in R}\ell\,\big[B(\{k+\ell-2\}\cup R_\ell)-B(\{k-1,\ell-1\}\cup R_\ell)\big],
+\end{equation}
+where $R_\ell$ is $R$ with one copy of $\ell$ removed and the sum runs over the copies in $R$.
+
+\paragraph{One round.}
+Let the hub block $X$ have size $h$ and suppose the chosen socket lies in a block $Y$. The round adds the factors $K(x,r)K(y,s)K(r,s)$ with $r,s$ fresh independent colours. Expand each $K=q\ind_=-1$ and index the terms by the set $S\subseteq\{x{=}r,\ y{=}s,\ r{=}s\}$ of equalities kept: the term has sign $(-1)^{3-|S|}$ and, after rule~(i), net weight $q^{|S|-\operatorname{rank}(S)}$, where $\operatorname{rank}(S)$ is the number of independent merges. After the round the hub sits at $r$, the chosen socket at $s$, and $X,Y$ each lose one socket. Table~\ref{tab:expansion} lists all sixteen terms.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Equalities kept $S$ & sign & weight & resulting state\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chosen socket in another block $Y$ of size $k$ ($k$ choices per such block); $R=P$ minus that block}}\\
+none & $-$ & $1$ & $r$ and $s$ singletons: vanishes\\
+$x{=}r$ & $+$ & $1$ & $s$ singleton: vanishes\\
+$y{=}s$ & $+$ & $1$ & $r$ singleton: vanishes\\
+$r{=}s$ & $+$ & $1$ & $\St 2{R,h-1,k-1}$\\
+$x{=}r,\ y{=}s$ & $-$ & $1$ & $\St h{R,k}$\\
+$x{=}r,\ r{=}s$ & $-$ & $1$ & $\St{h+1}{R,k-1}$\\
+$y{=}s,\ r{=}s$ & $-$ & $1$ & $\St{k+1}{R,h-1}$\\
+all three & $+$ & $1$ & $\St{h+k}R$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Chosen socket in the hub block $X$ ($h-1$ choices); then $x$ and $y$ share a colour}}\\
+none, $x{=}r$, $y{=}s$ & & & a singleton remains: vanishes\\
+$r{=}s$ & $+$ & $1$ & $\St 2{P,h-2}$\\
+$x{=}r,\ y{=}s$ & $-$ & $1$ & $\St hP$\\
+$x{=}r,\ r{=}s$ & $-$ & $1$ & $\St hP$\\
+$y{=}s,\ r{=}s$ & $-$ & $1$ & $\St hP$\\
+all three & $+$ & $q$ & $\St hP$ (the three equalities have rank two)\\
+\bottomrule
+\end{tabular}
+\caption{The sixteen terms of one round. A state containing a block of size one vanishes by Lemma~\ref{rules}(ii); a block of size zero is deleted.}\label{tab:expansion}
+\end{table}
+
+\begin{prop}[Transfer recurrence]\label{transfer}
+For every real $q$, with the conventions that states with a block of size one are zero and blocks of size zero are deleted,
+\begin{multline}\label{trans}
+ A_{t+1}(h,P)=(h-1)\big((q-3)\St hP+\St 2{P,h-2}\big)\\
+ +\sum_{k\in P}k\Big(\St{h+k}R-\St h{R,k}-\St{h+1}{R,k-1}\\-\St{k+1}{R,h-1}+\St 2{R,h-1,k-1}\Big),
+\end{multline}
+where on the right $\St{\cdot}{\cdot}$ denotes $A_t$, the sum is over the parts of $P$ counted with multiplicity, and $R=P\setminus\{k\}$ removes that part.
+\end{prop}
+\begin{proof}
+Sum Table~\ref{tab:expansion} over the choices of socket. For an integer $q\ge2$ every step is an identity between expectations, by Lemmas~\ref{colour} and~\ref{rules}. Both sides of \eqref{trans} and of \eqref{cap} are polynomials in $q$ that agree at infinitely many integers, so they agree for every real $q$.
+\end{proof}
+
+Writing $A_t$ for the vector of values over all $p(N-2)$ states, \eqref{trans} reads $A_{t+1}=T(q)A_t$ for a sparse matrix $T(q)$ whose entries are integers plus multiples of $q$, and $A_0$ is given by \eqref{cap}. The quantity in Theorem~\ref{main} is the entry of $T^{1900}A_0$ at the initial state $\St3{3^{[13]},4}$.
+
+%======================================================================
+\section{The sign certificate}\label{sec:certificate}
+%======================================================================
+
+This section evaluates the recurrence exactly at $q=601/100$ and $q=121/20$ and shows how the result was checked.
+
+\begin{lemma}[Integer certificate]\label{sign}
+$A_{1900}\big(3,\{3^{[13]},4\};\,601/100\big)<0$ and\\ $A_{2600}\big(3,\{3^{[15]}\};\,121/20\big)<0$.
+\end{lemma}
+\begin{proof}
+Consider first $q=\Q=601/100$, $N=46$. Enumerate all $p(44)=75{,}175$ states. Let $M=100\,T(\Q)$; its entries are integers, and after collecting repeated columns it has $1{,}114{,}999$ nonzero entries. Each row of $M$ has absolute sum at most $22{,}500$: the $h-1$ choices in the hub block contribute at most $100\cdot|\Q-3|+100=401$ each, every other choice at most $5\cdot100$, and there are $45$ choices in all. Put $C(P)=100^{|P|_1/2}B(P)$, where $|P|_1$ is the number of sockets; by \eqref{cap} this is an integer, computed with $q-1$ replaced by $501$ and each unit weight by $\pm100$. Define integer vectors $u_t$ and integers $e_t$ by
+\begin{equation}\label{int}
+ u_0(h,P)=2^{1200}C(P\cup\{h\}),\quad e_0=0,\qquad
+ u_{t+1}=\big\lfloor 2^{-14}Mu_t\big\rfloor,\quad e_{t+1}=\big\lfloor 2^{-14}\cdot22500\,e_t\big\rfloor+2 ,
+\end{equation}
+with the floor taken entrywise. Let $x_t=2^{1200-14t}100^{23+t}A_t$ be the exact scaled vector, so $x_{t+1}=2^{-14}Mx_t$. Then $\|u_{t+1}-x_{t+1}\|_\infty\le 2^{-14}\cdot22500\,\|u_t-x_t\|_\infty+1\le e_{t+1}$, by induction. The program \texttt{flow\_certificate.cpp} evaluates \eqref{cap}, \eqref{trans} and \eqref{int} with arbitrary-precision integers. At $t=1900$ its output at the initial state is a negative integer $u$ with $|u|$ of $1{,}119$ bits, and $e_{1900}$ has $872$ bits; an integer comparison gives $1.18<(|u|-e_{1900})/2^{1118}<1.20$. Hence $x_{1900}<-2^{1118}<0$ at the initial state, and so is $A_{1900}$.
+
+For $q_1=121/20$, $N=48$: $p(46)=105{,}558$ states, $M=20\,T(q_1)$ with $1{,}610{,}523$ nonzero entries and row sums at most $5\cdot20\cdot47=4{,}700$. Replace \eqref{int} by $u_0=2^{1550}C$, $u_{t+1}=\lfloor Mu_t/2^{12}\rfloor$, $e_{t+1}=\lfloor4700e_t/2^{12}\rfloor+2$; the enclosure now applies to $2^{1550-12t}20^{24+t}A_t$. The program \texttt{flow\_605.cpp} gives, at $t=2600$, a negative integer $u$ with $|u|$ of $671$ bits and $e_{2600}$ of $520$ bits, so $u+e_{2600}<-2^{669}$.
+\end{proof}
+
+Table~\ref{tab:rounds} shows the computation at $q=6.01$ at selected rounds.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{rcrr}
+\toprule
+Round $t$ & sign of $u_t$ at the initial state & $|u_t|$ in bits & $e_t$ in bits\\
+\midrule
+500  & $+$ & 1{,}373 & 231\\
+1{,}000& $+$ & 1{,}283 & 460\\
+1{,}500& $+$ & 1{,}192 & 689\\
+1{,}800& $+$ & 1{,}137 & 826\\
+1{,}900& $-$ & 1{,}119 & 872\\
+\bottomrule
+\end{tabular}
+\caption{The certificate at $q=601/100$ (from \texttt{certificate.log}). The sign is certified only at the last row, where the magnitude exceeds the error bound.}\label{tab:rounds}
+\end{table}
+
+\paragraph{Why so many rounds, and why exact arithmetic.}
+The sum stays positive for a long time and turns negative only between rounds 1{,}800 and 1{,}900. Floating-point estimates of the spectrum of $T(6.01)$ (not part of the proof) suggest the reason: $T$ has a positive eigenvalue near $144.5$ and a slightly larger negative eigenvalue near $-147.6$, and the initial data have an extremely small component along the latter, which therefore needs many rounds to overtake. The cancellation is severe enough that a naive double-precision evaluation of the same recurrence returns a \emph{positive} value at round $1{,}900$. The integer enclosure \eqref{int}, with $1{,}200$ guard bits, is what makes the sign trustworthy. The parameters ($N$, the initial state, the number of rounds and the guard bits) were found by trial; the certificate does not depend on how they were found.
+
+\subsection{How the certificate was checked}\label{sec:checks}
+
+Three checks address three different possible failures.
+\begin{enumerate}
+\item \emph{Is the recurrence right?} An independent program builds every graph that the construction produces for small parameters, computes each flow polynomial from the subset definition \eqref{def}, and adds them up. It agrees, as an exact polynomial identity in $q$, with the recurrence \eqref{cap}--\eqref{trans} in all $105$ cases with $N\le10$ sockets and up to three rounds ($N=4,6$: $t\le3$; $N=8$: $t\le2$; $N=10$: $t\le1$), covering $285{,}675$ labelled histories and every state with these socket counts. The same program generates the one-round coefficients mechanically, by expanding the eight subsets of Table~\ref{tab:expansion} with a union--find structure, and confirms that they equal \eqref{trans} at all $295$ states with $N\le16$. A smaller brute-force check of the same kind ($24$ cases, $N\le6$, $t\le2$) is included with the original computation.
+\item \emph{Is the big integer right?} A second implementation (\texttt{forward.cpp}) propagates a unit vector forwards and takes an inner product with the terminal values, in exact integer arithmetic with no rounding, evaluating \eqref{cap} from a smallest block where the certificate uses a largest one. It returns negative integers $100^{1923}A_{1900}$ of $26{,}519$ bits and $20^{2624}A_{2600}$ of $30{,}321$ bits, and both lie inside the enclosures of Lemma~\ref{sign}. Because \texttt{forward.cpp} types the same five-term formula as the certificate, it checks the arithmetic, not the derivation. Independently, both integers were recomputed modulo \CRTPRIMES{} primes below $2^{31}$ from a transfer matrix generated mechanically (by the subset expansion of Table~\ref{tab:expansion}, with states found by breadth-first search) and a terminal recursion that starts from the second block in sorted order. All residues agree. The verifier checks that the moduli are distinct primes and that their product exceeds $|X|+B$, where $B=\|M\|_\infty^t\,(N-1)!!\,\max(|q D-D|,2D)^{N/2}$ bounds the recomputed integer (the terminal recursion with $n$ sockets has absolute coefficient sum at most $(n-1)\max(|qD-D|,2D)$), all in exact integer arithmetic. By the Chinese remainder theorem the two exact integers are therefore confirmed exactly.
+\item \emph{Does the certificate reproduce?} All five large computations (both enclosures, both exact forward runs and an auxiliary lower-precision forward enclosure at $6.05$) were rerun in a clean copy with three threads and matched the archived outputs byte for byte (Appendix~\ref{app:record}).
+\end{enumerate}
+
+%======================================================================
+\section{From a negative sum to a structured cubic witness}\label{sec:witness}
+%======================================================================
+
+This section proves Theorems~\ref{main} and~\ref{main605} from Lemma~\ref{sign}. A negative sum has a negative summand; we show that a negative summand can be traded for a small, simple, highly connected, high-girth cubic graph.
+
+\begin{lemma}\label{split}
+Let $q>2$. If a graph with all degrees at least two has $\F(q)<0$, then some connected bridgeless cubic multigraph has negative flow value at $q$ and at most $\sum_v(\deg v-2)$ vertices.
+\end{lemma}
+\begin{proof}
+Pass to a negative component. If a vertex $w$ has degree $d>3$, split its incident edge-ends into two groups of sizes $d_1,d_2\ge2$ and replace $w$ by two vertices $w_1,w_2$ carrying the two groups. In Lemma~\ref{colour}, identifying the colours of $w_1,w_2$ is the factor $q\ind_{w_1=w_2}=K(w_1,w_2)+1$, so
+\[\F_G=\F_{G'+w_1w_2}+\F_{G'},\]
+an identity at integers $q\ge2$ and hence of polynomials. One of the two graphs is negative. The budget $\sum_v(\deg v-2)$ does not increase ($d-2$ becomes $d-2$ or $d-4$), and the total excess $\sum_v\max(\deg v-3,0)$ strictly decreases. Repeat until all degrees are two or three, then suppress vertices of degree two, which preserves $\F$. Components that become cycles without vertices contribute the positive factor $q-1$, so a negative connected cubic component remains; it is bridgeless because its value is nonzero, and it has at most as many vertices as the final budget.
+\end{proof}
+
+At $q=6.01$ each graph in the family has fourteen vertices of degree three in the starting configuration, one of degree four and $3{,}800$ new vertices of degree three, so the budget is $14+2+3{,}800=3{,}816$. At $q=6.05$ it is $16+5{,}200=5{,}216$.
+
+\begin{prop}[Structure of a smallest negative cubic graph]\label{minimal}
+Let $q>2$ and suppose some cubic multigraph has negative flow value at $q$. Let $G$ be one with the fewest vertices, minimised over all cubic multigraphs (loops and parallel edges allowed). Then $G$ is connected and bridgeless, cyclically $4$-edge-connected, and has girth strictly greater than $q$.
+\end{prop}
+\begin{proof}
+\emph{Connected and bridgeless:} a negative graph has a negative component, and a bridge would make the value zero. A loop at a cubic vertex makes its third edge a bridge, so $G$ is loopless. The graph with two vertices and three parallel edges has $\F=(q-1)(q-2)>0$.
+
+\emph{No small cyclic cuts.} Suppose a cut of $k\in\{2,3\}$ edges separates vertex sets $S_1,S_2$ that both contain cycles. Let $G_i$ be $G[S_i]$ with the $k$ cut ends attached to one new vertex. We claim
+\begin{equation}\label{cutid}
+ \F_G(q)\,D_k(q)=\F_{G_1}(q)\,\F_{G_2}(q),\qquad D_2=q-1,\quad D_3=(q-1)(q-2).
+\end{equation}
+At an integer $q\ge3$, orient the cut edges from $S_1$ to $S_2$. A nowhere-zero flow restricts to a nonzero boundary tuple summing to zero; there are $D_k(q)$ such tuples. For a fixed tuple, count extensions inside $S_i$ by inclusion--exclusion over internal edges forced to zero: with the rest unrestricted, a flow with the given boundary exists exactly when every component has zero net boundary, and then the number is independent of the values (spanning-forest argument). For $k=2,3$ no nonempty proper subtuple of a nonzero tuple sums to zero, so the extension count on each side is the same for every admissible tuple. Multiplying and summing gives \eqref{cutid}, an identity of polynomials. Since $D_k(q)>0$, one of $\F_{G_1},\F_{G_2}$ is negative. After suppressing a degree-two vertex when $k=2$, $G_i$ is cubic with at most $|S_i|+1$ vertices, and $|S_{3-i}|\ge2$ because a loopless cubic graph needs two vertices to contain a cycle. This contradicts minimality.
+
+\emph{Girth.} Let $C$ be a shortest cycle, of length $r\ge2$; it has no chord, so each of its vertices has exactly one edge leaving $C$. Fix an integer $q$ and a nowhere-zero assignment on the edges off $C$ satisfying conservation at every vertex off $C$. Orient $C$ cyclically and list its edges $0,\dots,r-1$ from a chosen edge. Conservation along $C$ forces the values on $C$ to be $z+p_0,\dots,z+p_{r-1}$ for one free $z\in\mathbb Z_q$ and fixed partial sums $p_i$; exactly $q-d$ values of $z$ make all of them nonzero, where $d$ is the number of distinct $p_i$. Counting repeats along the \emph{linear} list,
+\[q-d=(q-r)+\sum_{0\le i<j<r}\ind\{p_i=p_j\ \text{and}\ p_\ell\ne p_i\ \text{for}\ i<\ell<j\}.\]
+Summing over the assignments off $C$: the constant term gives $(q-r)\F_{G/C}(q)$, where $G/C$ contracts $C$ to one vertex and deletes its edges. The term $(i,j)$ gives $\F_{H_{ij}}(q)$, where $H_{ij}$ deletes cycle edges $i$ and $j$, keeps the path of $j-i$ vertices between them, and contracts the complementary path to one vertex: setting both deleted edges to zero forces $z=-p_i$ and $p_j=p_i$, the kept path edges must be nonzero (the inequalities), and conservation at the contracted vertex is automatic. This identity holds at all integers and hence as polynomials:
+\[\F_G=(q-r)\F_{G/C}+\sum_{i<j}\F_{H_{ij}}.\]
+Every graph on the right has all degrees at least two or has a vertex of degree one (and then value zero). Its budget $\sum(\deg-2)$ is $|V(G)|-2$ for $G/C$ and $|V(G)|-4$ for $H_{ij}$. By Lemma~\ref{split} and minimality, each term is nonnegative at the given real $q$. If $r\le q$ then also $q-r\ge0$ and $\F_G(q)\ge0$, a contradiction. So $r>q$.
+\end{proof}
+
+The girth statement in Proposition~\ref{minimal} is closely related to Jackson's Corollary 39 \cite{Jackson} (via Oxley's matroid argument): that result bounds roots by the girth of all $3$-edge-connected minors, while the cycle identity above gives the minimal-counterexample form needed to conclude girth at least seven for a smallest negative cubic graph directly.
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{main605}]
+By Lemma~\ref{sign}, the sum $A_{1900}$ at $\Q$ is negative, so some history gives a graph with $\F(\Q)<0$; its degrees are all at least three and its budget is $3{,}816$. Lemma~\ref{split} gives a negative cubic multigraph with at most $3{,}816$ vertices, and Proposition~\ref{minimal} a smallest one, which is cyclically $4$-edge-connected with girth greater than $6.01$, hence at least seven; girth at least three already makes it simple. The roots follow as explained after Theorem~\ref{main605}. The case $q_1$ is identical with budget $5{,}216$.
+\end{proof}
+
+%======================================================================
+\section{Density of roots near a negative value}\label{sec:density}
+%======================================================================
+
+This section proves Theorems~\ref{strip} and~\ref{dichotomy}. The strategy is the one suggested by Ok and Perrett \cite[pp.~9--10]{OP}: a graph $G$ and an edge $e$ with $\F_G(q)$ and $\F_{G-e}(q)$ of opposite signs yield a two-terminal ``gadget'' whose effective edge weight lies in $(-1,0)$, although every edge it is built from has weight $-q<-2$; parallel combinations of such gadgets with single edges can be tuned to cancel exactly. In the language of the $q$-state Potts model, $-1\le v<0$ is the physical antiferromagnet and the region $v<-q$ is unphysical; the theorems below say that no zero-free region of the partition function can contain a neighbourhood of any point $(q_0,v_0)$ with $q_0\in\mathcal N$ and $v_0<-q_0$.
+
+\paragraph{Two-terminal networks.}
+A network $U$ is a graph with two distinct terminals. For real $q$ and an edge weight $v$, let $a_U$ (respectively $b_U$) be the sum over edge subsets $A$ of $v^{|A|}$ times $q$ to the number of components of $(V,A)$ not containing a terminal, where in $a_U$ the two terminals are treated as one vertex and in $b_U$ subsets joining the terminals are discarded. At integer $q$ these are the Potts sums with the two terminal colours fixed equal, respectively fixed different. Then $Z_U=q\,(a_U+(q-1)b_U)$. Parallel composition of networks multiplies the $a$'s and the $b$'s separately; series composition multiplies the ratios
+\[\rho_U=\frac{a_U-b_U}{a_U+(q-1)b_U}.\]
+(These are polynomial identities, checked at integer $q$, valid wherever the denominators do not vanish.) Write $R_U=a_U/b_U$ when $b_U\ne0$; then $R_U=(1+(q-1)\rho_U)/(1-\rho_U)$. A single edge has $a=1+v$, $b=1$.
+
+\begin{proof}[Proof of Theorem~\ref{strip}]
+\emph{Step 1: a gadget on the flow line.} Choose a connected graph $G$ with $\F_G(q_0)<0$ and the fewest edges. It has no loops (a loop factor $q_0-1>0$ could be removed) and no bridges. Pick an edge $e$ and let $J=G-e$, with the ends of $e$ as terminals. By deletion--contraction $\F_G=\F_{G/e}-\F_J$, and $\F_{G/e}(q_0),\F_J(q_0)\ge0$ by minimality (a negative value would give a negative component with fewer edges). Hence $A:=\F_J(q_0)\ge-\F_G(q_0)>0$ (in particular $J$ is bridgeless) and
+\[t:=\frac{\F_G(q_0)}{(q_0-1)A}\in\Big[-\frac1{q_0-1},\,0\Big).\]
+At $v=-q$, \eqref{flowline} gives $Z_G/Z_J=-\F_G/\F_J$, while adding the edge $e$ to $J$ gives $Z_G/Z_J=-(q-1)\rho_J$. So $\rho_J(q_0)=t$. Let $U$ be three copies of $J$ in series; then $\rho_U=t^3\in[-(q_0-1)^{-3},0)$ and
+\[R_U(q_0,-q_0)=\frac{1+(q_0-1)t^3}{1-t^3}\in(0,1).\]
+(The cube avoids the boundary case $t=-1/(q_0-1)$, where $R$ would vanish.) The terminals of $U$ are not adjacent.
+
+\emph{Step 2: the balance equation.} Put $k$ copies of $U$, $2l$ single edges and one more single edge in parallel. The resulting graph $G_{k,l}$ is bridgeless, and its random-cluster sum vanishes exactly when
+\begin{equation}\label{balance}
+ R^k\big((1+v)^2\big)^l=-\frac{q-1}{1+v},\qquad R=R_U(q,v).
+\end{equation}
+On the flow line $v=-q$ the right-hand side equals $1$. Near $q_0$ we have $0<R<1$ and $(1+v)^2=(q-1)^2>1$, so \eqref{balance} reads $l/k=f(q)$ with $f=-\log R/\log((1+v)^2)>0$.
+
+\emph{Step 3: $f$ is not locally constant on the flow line.} As $q\to\infty$, $\F_G$ and $\F_J$ are monic with degrees differing by one, so $t(q)\to1$ and $|R_U(q,-q)|\to\infty$. If $f$ were constant, $=c>0$, on an interval, then $R=(q-1)^{-2c}$ there; taking logarithmic derivatives gives an identity between rational functions, valid for all large $q$ by analytic continuation, which is incompatible with $|R|\to\infty$.
+
+\emph{Step 4: simple roots.} Choose a compact subinterval of $(q_0-\varepsilon,q_0+\varepsilon)$ on which $0<R<1$ and $f'$ is bounded away from zero (possible since $f$ is real-analytic and not constant), and a rational $l/k$ strictly between the values of $f$ at its endpoints. Replace $(k,l)$ by $(mk,ml)$. As $m\to\infty$ the left side of \eqref{balance} tends to $0$ at one endpoint and to $\infty$ at the other, while the right side is $1$; so there is a zero in between. At such a zero, $|l/k-f|=O(1/m)$, and the logarithmic derivative of the ratio of the two sides is $-mk\,f'\log((1+v)^2)+O(1)\ne0$ for large $m$; all factors removed to obtain \eqref{balance} are nonzero there. So the zero is simple. By \eqref{flowline} it is a simple root of $\F_{G_{mk,ml}}$.
+
+\emph{Step 5: simple graphs of large girth.} Replace every edge by a path of $p$ edges. On the flow line a path of $p$ edges of weight $-q$ has effective weight $-q$ again, and subdivision does not change the flow polynomial. Choosing $p\ge g$ makes the graph simple with girth at least $g$; it stays connected and bridgeless. This proves (a).
+
+\emph{Step 6: off the flow line.} For $v<-q$, a path of $p$ edges of weight $v$ has effective weight
+\[w=\frac{q}{(1+q/v)^p-1}<-q,\]
+up to the nonzero scalar $((q+v)^p-v^p)/q$, and $w\to-q$ as $p\to\infty$. Fix $(q_0,v_0)$ with $v_0<-q_0$ and choose $p\ge g$ so large that $0<R_U(q_0,w)<1$ and $b_U(q_0,w)\ne0$. Stretch every edge of $G_{k,l}$, including the $2l+1$ single edges, into a path of length $p$, and use \eqref{balance} with $w$ in place of $v$. On a fixed-$q$ slice, as $v\to0^-$ we have $w\sim q_0^{1-p}v^p\to0$; on a fixed-$v$ slice, as $q\to\infty$ we have $w\sim v_0^pq^{1-p}\to0$. Put $\widehat a=q^{-(|V(U)|-2)}a_U(q,w)$ and $\widehat b=q^{-(|V(U)|-2)}b_U(q,w)$. Their coefficients as polynomials in $w$ are finite sums of nonpositive powers of $q$, hence bounded uniformly for $q\ge1$; the constant terms equal $1$. The difference $\widehat a-\widehat b$ consists exactly of the edge subsets that join the two terminals, and these have at least two edges because the terminals are not adjacent. Hence, uniformly for $q\ge1$, $\widehat b=1+O(w)$, $R-1=O(w^2)$, and likewise for the derivatives along either slice. Suppose $f$ were constant, $=c>0$, on an interval of a slice. Then $R'/R=-2c\,w'/(1+w)$ there (the prime denoting the derivative along the slice). Both sides are rational functions of the slice coordinate, so the identity holds wherever both are defined, in particular as $w\to0$. On the fixed-$q$ slice ($v\to0^-$) the left side is $O(v^{2p-1})$ while the right side is $\sim-2cp\,q_0^{1-p}v^{p-1}$; on the fixed-$v$ slice ($q\to\infty$) the left side is $O(q^{1-2p})$ while the right side is $\sim-2c(1-p)v_0^pq^{-p}$. Both are contradictions, so $f$ is not locally constant on either slice, and Step~4 applies verbatim in the varying coordinate. This proves (b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dichotomy}]
+Suppose no graph is negative at $q$. At integer $q$, $Z_G(q,v)=q^{|V|}\E\prod_{xy\in E}(1+v\ind_{x=y})$ with uniform independent colours. Write $a=-v/q>1$; then $1+v\ind_{x=y}=-\big(aK(x,y)+(a-1)\big)$. Expanding the product over edges, using Lemma~\ref{colour} for each subset, and continuing polynomially in $q$,
+\[(-1)^{|E|}q^{-|V|}Z_G(q,v)=\sum_{A\subseteq E}a^{|A|}(a-1)^{|E|-|A|}\F_{(V,A)}(q).\]
+Every term is nonnegative and the term $A=\varnothing$ equals $(a-1)^{|E|}>0$. The second alternative is Theorem~\ref{strip}. For the final statement: at a simple real root the polynomial changes sign, so the root lies in the closure of $\mathcal N$; conversely Theorem~\ref{strip}(a) puts simple roots arbitrarily close to every point of $\mathcal N$.
+\end{proof}
+
+The dichotomy is not effective: it does not say, for a given $q$, which case holds. Theorems~\ref{main}, \ref{main605} and~\ref{petersen} decide it at specific points.
+
+%======================================================================
+\section{Complexity of the sign}\label{sec:complexity}
+%======================================================================
+
+This section proves Corollary~\ref{complex}. Goldberg and Jerrum \cite[Section 2.3]{GJ} define, for fixed rationals $q,\gamma_1,\gamma_2$, the problem $\mathsf{SignTutte}(q;\gamma_1,\gamma_2)$: given a graph whose edges carry weights $\gamma_1$ or $\gamma_2$, output the sign of $\sum_{A}q^{c(A)}\prod_{e\in A}\gamma_e$ as one of $+$, $-$ or $0$. All parameters are fixed rationals, and below ``the sign'' always means this three-valued function.
+
+\begin{lemma}[{Goldberg and Jerrum \cite[Lemma 2]{GJ}}]\label{gj}
+If $q>1$, $\gamma_1\in(-2,-1)$ and $\gamma_2\notin[-2,0]$, then $\mathsf{SignTutte}(q;\gamma_1,\gamma_2)$ is $\#\mathrm P$-hard.
+\end{lemma}
+
+\begin{proof}[Proof of Corollary~\ref{complex}]
+\emph{Easy case, $q\notin\mathcal N$.} For $v<-q$ the sign is $(-1)^{|E|}$ by Theorem~\ref{dichotomy}. For $v=-q$, \eqref{flowline} reduces the question to the sign of $\F_G(q)$, which is $\ge0$; it is zero if $G$ has a bridge, and otherwise $\F_G$ is monic with integer coefficients, so it has no nonintegral rational root and $\F_G(q)>0$. Testing for bridges takes polynomial time.
+
+\emph{Hard case, $q\in\mathcal N$.} Take $\gamma_2=v\le-q<-2$. For $\gamma_1$: Step~1 of the proof of Theorem~\ref{strip}, with stretching (Step~6) if $v<-q$, gives a fixed network $U$ built from edges of weight $v$ with $0<R_U<1$ and $b_U\ne0$ at $(q,v)$. Put $j$ copies of $U$ in parallel with one edge of weight $v$; its ratio is $(1+v)R_U^j$, which lies in $(-1,0)$ for $j$ large because $1+v<-1$. Its effective weight $\gamma_1=(1+v)R_U^j-1$ is therefore in $(-2,-1)$. Substituting this fixed gadget for each $\gamma_1$-edge of an instance multiplies $Z$ by a nonzero constant $C$ (a product of powers of $b_U$ and of $q$) whose sign is known in advance, so $\operatorname{sgn}Z_{\mathrm{original}}=\operatorname{sgn}(C)\,\operatorname{sgn}Z_{\mathrm{replacement}}$, zero included; one oracle call for the sign of $Z(\cdot;q,v)$ answers $\mathsf{SignTutte}(q;\gamma_1,\gamma_2)$. The gadget depends only on $(q,v)$; it exists by Theorem~\ref{strip} and could be found by a finite search, but no explicit gadget is needed for the reduction to exist.
+
+\emph{Restricted graphs.} Fix $p\ge2$ larger than the required girth and let $w=q/((1+q/v)^p-1)\le-q$; hardness at weight $w$ holds by the previous paragraph. Given an instance at weight $w$, remove loops (factor $1+w$) and bridges (factor $(q+w)/q$; a zero factor settles the query), treat components separately (the sign of a product is the product of the signs, so polynomially many queries suffice), and stretch every remaining edge into a path of length $p$; the stretched graph is simple, connected, bridgeless and of girth at least $p$, and its value at weight $v$ is the original value at weight $w$ times a known nonzero scalar. At $v=-q$, \eqref{flowline} transfers the result to $\F_G(q)$, and Theorems~\ref{main}--\ref{main605} put $601/100$ and $121/20$ in $\mathcal N$.
+\end{proof}
+
+Goldberg and Jerrum noted that their method stops at $q=4$ for the flow line because no graph with opposite signs at an edge was known there, and suggested generalised Petersen graphs for $4<q<6$ \cite[Remark 24, pp.~23--24 of the arXiv version]{GJ}. Their Lemma~23 implements a weight in $(-q,0)$ from a graph and an edge deletion with opposite flow signs, which they had only below four. Ok and Perrett \cite[pp.~9--10]{OP} described the same opposite-sign route to density. What is added here: opposite signs are obtained from a single negative graph by edge-minimality ($G$ and $G-e$), the boundary case is handled by the cube construction, density is proved directly on the flow line and on both coordinate slices with simple zeros, and the graphs are restricted to be simple, bridgeless and of large girth. Corollary~\ref{complex} supplies the missing ingredient wherever a negative flow value is known; \cref{sec:petersen} gives a whole interval of such $q$ above four.
+
+%======================================================================
+\section{A whole interval above four}\label{sec:petersen}
+%======================================================================
+
+This section turns the local statements of \cref{sec:density,sec:complexity} into statements on a whole interval, using an exact computation that is independent of the certificate.
+
+Haggard, Pearce and Royle reported that $G(16,6)$, the cubic graph on $32$ vertices with outer cycle $u_0\cdots u_{15}$, spokes $u_iv_i$ and inner edges $v_iv_{i+6}$ (indices mod $16$), has flow roots near $4.0252$ and $4.2331$ \cite{HPR,JS}. We recompute its flow polynomial exactly. A frontier (Fortuin--Kasteleyn) dynamic programme over set partitions of the active vertices (nine retained between steps, ten while a vertex is being added) evaluates $Z_{G(16,6)}(q,-q)$, hence $\F_{G(16,6)}(q)$ by \eqref{flowline}, in exact rational arithmetic at $q=1,\dots,18$. Interpolation gives the degree-$17$ polynomial
+\begin{multline*}
+\F_{G(16,6)}(q)=q^{17}-48q^{16}+1096q^{15}-15824q^{14}+161956q^{13}-1248368q^{12}+7513832q^{11}\\
+-36125038q^{10}+140697622q^{9}-447347808q^{8}+1163808872q^{7}-2469503756q^{6}+4231960800q^{5}\\
+-5744219492q^{4}+5963040905q^{3}-4444083942q^{2}+2102620856q-467261664,
+\end{multline*}
+which was confirmed by evaluating the dynamic programme, with two different vertex orders, at three further integers. Sturm sequences in exact rational arithmetic show that it has exactly two distinct real roots in $(4,\infty)$, one in $(4.0252,4.0253)$ and one in $(4.2331,4.2332)$, and none in $(5,\infty)$ (the count at $+\infty$ uses the leading coefficients of the Sturm chain, which ends in a nonzero constant, so both roots are simple); it is positive at $4.0252$ and $4.2332$ and negative at $4.0253$, $4.1$ and $4.2331$ (Figure~\ref{fig:petersen}). Hence $\F_{G(16,6)}$ is negative exactly on $(r_1,r_2)$ within $(4,\infty)$. As a consistency check, the same programme applied to every $G(m,k)$ with $5\le m\le 26$ and $2\le k<m/2$ for which our vertex-ordering heuristic gives frontier width at most nine (65 graphs) finds real flow roots in $(4,8]$ only for $G(16,6)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=40cm,y=1.1cm]
+\draw[->] (3.98,0) -- (4.29,0) node[right] {$q$};
+\draw[->] (3.98,-1.4) -- (3.98,1.35) node[above] {$\F_{G(16,6)}(q)/1000$};
+\foreach \x in {4.0,4.05,4.1,4.15,4.2,4.25} \draw (\x,0.05) -- (\x,-0.05) node[below] {\scriptsize \x};
+\foreach \y in {-1,1} \draw (3.98,\y) -- (3.984,\y) node[left] {\scriptsize $\y$};
+\draw[thick,accent] plot coordinates {(3.980,0.8996) (3.985,0.7918) (3.990,0.6858) (3.995,0.5819) (4.000,0.4800) (4.005,0.3802) (4.010,0.2827) (4.015,0.1874) (4.020,0.0944) (4.025,0.0039) (4.030,-0.0841) (4.035,-0.1694) (4.040,-0.2521) (4.045,-0.3320) (4.050,-0.4091) (4.055,-0.4831) (4.060,-0.5541) (4.065,-0.6219) (4.070,-0.6864) (4.075,-0.7475) (4.080,-0.8051) (4.085,-0.8591) (4.090,-0.9093) (4.095,-0.9555) (4.100,-0.9978) (4.105,-1.0359) (4.110,-1.0697) (4.115,-1.0990) (4.120,-1.1237) (4.125,-1.1436) (4.130,-1.1585) (4.135,-1.1683) (4.140,-1.1729) (4.145,-1.1719) (4.150,-1.1652) (4.155,-1.1526) (4.160,-1.1339) (4.165,-1.1089) (4.170,-1.0773) (4.175,-1.0389) (4.180,-0.9934) (4.185,-0.9407) (4.190,-0.8803) (4.195,-0.8121) (4.200,-0.7357) (4.205,-0.6509) (4.210,-0.5573) (4.215,-0.4546) (4.220,-0.3425) (4.225,-0.2206) (4.230,-0.0885) (4.235,0.0542) (4.240,0.2077) (4.245,0.3727) (4.250,0.5494) (4.255,0.7384) (4.260,0.9401) (4.265,1.1550) (4.270,1.3836) (4.275,1.6264) (4.280,1.8840)};
+\fill (4.02523,0) circle (0.6pt) node[above right] {\scriptsize $r_1$};
+\fill (4.23315,0) circle (0.6pt) node[above left] {\scriptsize $r_2$};
+\end{tikzpicture}
+\caption{The exact flow polynomial of $G(16,6)$ is negative between its two real roots above four.}\label{fig:petersen}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{petersen}]
+Every $q_0\in(r_1,r_2)$ lies in $\mathcal N$, witnessed by $G(16,6)$. Apply Theorem~\ref{strip} at each such $q_0$ and Corollary~\ref{complex}.
+\end{proof}
+
+Dong's survey records that it is unknown whether flow polynomials have a common zero-free interval $(a,b)$ with $4<a<b$ \cite[Section 4]{Dong}. Theorem~\ref{petersen} shows that no such interval can meet $(r_1,r_2)$. It also realises, on this interval, the extension of the hardness results beyond $q=4$ that Goldberg and Jerrum anticipated with generalised Petersen graphs \cite[Remark 24]{GJ}. The same argument applies to every other interval on which some graph is known to be negative; we have not pursued the larger generalised Petersen graphs of Jacobsen and Salas, whose exact flow polynomials we did not recompute.
+
+%======================================================================
+\section{Limits and open problems}\label{sec:limits}
+%======================================================================
+
+This section records what the method does not give and where it might go next.
+
+\paragraph{No explicit graph.}
+The certificate proves that some graph among roughly $45^{1900}\cdot 45!!\approx10^{3170}$ histories is negative, but does not say which. Extracting one is hard for a structural reason: the reduction to integer partitions uses the symmetry of the whole family under relabelling sockets, and fixing part of a history breaks that symmetry, so the conditional sums live on set partitions of $46$ labelled sockets (Bell numbers) rather than integer partitions. A method of conditional expectations along a history is therefore out of reach at this size. A different construction with a computable explicit witness above six, ideally small enough for an independent flow-polynomial computation, is the most useful open problem left by this paper.
+
+\paragraph{How far can the construction go?}
+For fixed $N$, the long-run sign of $A_t$ is governed by the extreme eigenvalues of $T(q)$. Floating-point power iteration (heuristic, not part of any proof) puts the value of $q$ at which the most negative eigenvalue stops dominating the largest positive one near $6.03$, $6.08$, $6.10$, $6.16$ and $6.21$ for $N=42,46,48,54,60$ respectively (initial states of triples, plus one block of size four when needed). The threshold grows by roughly $0.05$ per six additional sockets over this range, with slowly decreasing increments; the data neither suggest nor exclude a finite limit. Turning such a crossing into a certificate at larger $N$ is a straightforward but heavier computation; whether the thresholds are unbounded as $N\to\infty$ is a question about a sequence of structured matrices, and a positive answer, if each crossing could also be certified, would settle Dong's Conjecture~7.6 negatively. A single trial at $N=54$, $q=61/10$ (where the heuristic ratio is $1.018$) did not reach a negative sign within $5{,}200$ rounds and $3{,}000$ guard bits (24 minutes on one thread); the overtaking evidently needs more rounds than at $N=46$, and we did not pursue it.
+
+\paragraph{Other open questions.}
+(1) Is $\mathcal N\supseteq(c,\infty)$ for some $c$, that is, do negative flow values exist at every large $q$? (2) The intervals around $6.01$ and $6.05$ on which our sums are certified negative (Appendix~\ref{app:radii}) are tiny; is $\mathcal N\supseteq[6,6.05]$? (3) Formal verification: the certificate is a finite integer computation of moderate size, and the reduction arguments are short; a proof-assistant version appears feasible but has not been attempted.
+
+%======================================================================
+\appendix
+\section{Intervals of negativity around the two certified values}\label{app:radii}
+%======================================================================
+
+The certified sums are negative not only at $6.01$ and $6.05$ but on explicit intervals. This gives Theorem~\ref{strip} a quantitative companion, though the intervals are extremely short.
+
+\begin{prop}\label{radii}
+$A_{1900}(3,\{3^{[13]},4\};q)<0$ for $|q-601/100|<10^{-400}$, and $A_{2600}(3,\{3^{[15]}\};q)<0$ for $|q-121/20|<10^{-530}$.
+\end{prop}
+\begin{proof}
+Write $A_t=e^{\mathsf T}T(q)^tB(q)$, where $e$ selects the initial state and $B$ is the terminal vector. Unrolling \eqref{cap} expresses $B=L_{2}L_{4}\cdots L_{N}\mathbf 1$ as a product of $N/2$ matrices, $L_r$ acting on multisets with $r$ sockets. For $q\in[6,7]$, every row of $T$ has absolute sum at most $5(N-1)$ (each of the $N-1$ choices contributes at most $\max(q-2,5)=5$), every row of $T'=dT/dq$ at most $N-1$, every row of $L_r$ at most $(r-1)\max(q-1,2)\le 8(r-1)$, and of $L_r'$ at most $r-1$. By the product rule and submultiplicativity of the maximum-row-sum norm,
+\[|A_t'(q)|\le (t+N/2)\,(5(N-1))^t\prod_{r=2,4,\dots,N}8(r-1).\]
+For $N=46$, $t=1900$ this is $1923\cdot225^{1900}\cdot8^{23}\cdot45!!<10^{4522}$, and the certificate gives $|A_{1900}(\Q)|>10^{4136}$; for $N=48$, $t=2600$ it is $2624\cdot235^{2600}\cdot8^{24}\cdot47!!<10^{6220}$ against $|A_{2600}(q_1)|>10^{5692}$. Both comparisons are made in exact integer arithmetic by \texttt{compare.py}. The mean value theorem gives the stated radii. A negative sum has a negative summand at every point, but the summand may change along the interval.
+\end{proof}
+
+\section{Computational record}\label{app:record}
+
+All computations that the proofs rely on use exact integer or rational arithmetic (\texttt{modular\_crt.cpp} also prints a floating-point estimate of $\log_2 B$, for information only; \texttt{crt\_verify.py} recomputes $B$ exactly); floating point appears only in the heuristic remarks of \S\ref{sec:certificate} and \S\ref{sec:limits}. The accompanying package contains the sources, logs and a runner (\texttt{reproduce.sh}); its README lists commands, expected outputs and hashes.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Computation & Program & Time (s) & Peak memory\\
+\midrule
+6.01 backward enclosure & \texttt{flow\_certificate.cpp} & 25 & 0.09 GB\\
+6.05 backward enclosure & \texttt{flow\_605.cpp} & 65 & 0.11 GB\\
+6.01 exact forward & \texttt{forward.cpp} & 249 & 2.0 GB\\
+6.05 forward enclosure & \texttt{forward.cpp -DSECOND} & 66 & 0.12 GB\\
+6.05 exact forward & \texttt{forward.cpp -DSECOND} & 504 & 1.9 GB\\
+Multi-modular recomputation (both) & \texttt{modular\_crt.cpp} & \CRTTIME & $<0.1$ GB\\
+Brute-force recurrence check & \texttt{brute\_transfer.py} & 72 & small\\
+$G(16,6)$ exact polynomial & \texttt{petersen\_sign.py} & \PETTIME & small\\
+\bottomrule
+\end{tabular}
+\end{center}
+Times are wall-clock on a shared 8-core Apple laptop (three OpenMP threads for the first five rows, one thread otherwise; Apple clang 21, GMP 6.3.0, Python 3.14). The exact integers are deterministic and independent of the thread count. The auxiliary forward enclosure at $6.05$ propagates a row vector with $1{,}800$ guard bits and bounds the $\ell^1$ error over all $n=105{,}558$ states by $e\mapsto\lfloor be/2^{12}\rfloor+n$, where $b=4{,}378$ is the largest absolute row sum of $M$ (each floor discards less than one unit, and $n>2^{12}$ absorbs the rounding of the bound itself); the error of the final inner product is at most this bound times the largest terminal value.
+
+\section*{Plain-English summary}
+
+Draw a network of junctions and links, and try to send a nonzero amount of ``flow'' along every link so that nothing piles up at any junction, with amounts counted in a clock-like number system with $q$ hours. The number of ways to do this is given by a polynomial in $q$, the flow polynomial. A famous theorem says it is positive for $q=6,7,8,\dots$ whenever no single link holds the network together. In 2013 two physicists conjectured that it stays positive for every real number $q$ from six upwards, not only whole numbers. We show that this is false: some network with at most a few thousand junctions, each meeting three links, with no short loops, has a negative value at $q=6.01$. We find it without ever writing it down: we add up the polynomials of an astronomically large but precisely described collection of networks, a computer shows the total is negative in exact arithmetic, and so at least one member must be negative. From there, a known style of argument shows that the roots of such polynomials crowd densely near $6.01$, and that deciding the sign of the polynomial is as hard as the hardest counting problems. An exact calculation for one classical network, the generalised Petersen graph $G(16,6)$, gives the same conclusion on a whole stretch of values above four. The question that remains open is whether the roots can be arbitrarily large.
+
+\section*{Statements on preparation, licence and data}
+
+\emph{Authorship and AI use.} Prepared with AI assistance (drafting, computation and adversarial checking); internally checked; not peer reviewed; not formalised in a proof assistant. The scripts check finite statements only. \emph{Licence.} Text CC0-1.0; original code MIT. No third-party data are used. \emph{Acknowledgement of method.} The construction adapts the public Left to Solve contribution credited to JoshuaHobbes \cite{Seed}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Dong}
+F. Dong. A survey on the study of real zeros of flow polynomials. \emph{Journal of Graph Theory} 92(4) (2019) 361--376. \url{https://doi.org/10.1002/jgt.22458}; preprint \url{https://arxiv.org/abs/2007.05195}.
+
+\bibitem{GJ}
+L. A. Goldberg and M. Jerrum. The complexity of computing the sign of the Tutte polynomial. \emph{SIAM Journal on Computing} 43(6) (2014) 1921--1952. \url{https://doi.org/10.1137/12088330X}; preprint \url{https://arxiv.org/abs/1202.0313}.
+
+\bibitem{JS}
+J. L. Jacobsen and J. Salas. Is the five-flow conjecture almost false? \emph{Journal of Combinatorial Theory, Series B} 103(4) (2013) 532--565. \url{https://doi.org/10.1016/j.jctb.2013.06.001}. Numbering follows \url{https://arxiv.org/abs/1009.4062v4}.
+
+\bibitem{Seed}
+JoshuaHobbes. Half-integral flow polynomial values. Left to Solve, 2 December 2026. \url{https://lefttosolve.com/p/opg-half-integral-flow-polynomial-values}; contribution \url{https://github.com/lefttosolve2/open-math-agents/pull/130472}.
+
+\bibitem{HPR}
+G. Haggard, D. J. Pearce and G. Royle. Computing Tutte polynomials. \emph{ACM Transactions on Mathematical Software} 37(3) (2010) 1--17. \url{https://doi.org/10.1145/1824801.1824802}.
+
+\bibitem{Jackson}
+B. Jackson. Zeros of chromatic and flow polynomials of graphs. \emph{Journal of Geometry} 76 (2003) 95--109. \url{https://doi.org/10.1007/s00022-003-1694-y}; preprint \url{https://arxiv.org/abs/math/0205047}.
+
+\bibitem{Mohar}
+B. Mohar. Half-integral flow polynomial values. Open Problem Garden, 31 May 2007. \url{https://openproblemgarden.org/op/half_integral_flow_polynomial_values}.
+
+\bibitem{OP}
+S. Ok and T. J. Perrett. Density of real zeros of the Tutte polynomial. \emph{Combinatorics, Probability and Computing} 27(3) (2018) 398--410. \url{https://doi.org/10.1017/S0963548318000019}; preprint \url{https://arxiv.org/abs/1608.08747}.
+
+\bibitem{Seymour}
+P. D. Seymour. Nowhere-zero 6-flows. \emph{Journal of Combinatorial Theory, Series B} 30(2) (1981) 130--135. \url{https://doi.org/10.1016/0095-8956(81)90058-7}.
+\end{thebibliography}
+\end{document}

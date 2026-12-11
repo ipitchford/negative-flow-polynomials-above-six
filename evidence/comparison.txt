@@ -1,0 +1,6 @@
+Exact numerator bit length 26519
+Backward distance bits 25400 allowance bits 26272
+The exact result lies in the backward interval.
+Negative sum magnitude > 10^4136, derivative bound < 10^4522, radius 10^-400 verified.
+6.05 independent enclosures overlap. Both negative. Derivative and radius 10^-530 verified.
+6.05 exact result lies in both enclosures. Numerator bits 30321
